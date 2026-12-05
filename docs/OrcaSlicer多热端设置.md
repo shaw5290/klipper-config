@@ -125,7 +125,7 @@ T{next_extruder}
 打印结束（`PRINT_END`）和取消打印（`CANCEL_PRINT`）时会先回抽 2 mm（热端低于 170°C 时跳过，冷挤出保护），再抬升 Z、关闭加热。
 
 ::: tip 当前默认值（2026-11-07）
-- `CALIBRATE` 默认 **0**：**每次打印不修改校准值**（偏移、网床都不改，只做三点调平），直接用手动校准保存的偏移（X、Y 用 `CALIBRATE_TOOL`，Z 用 `TOOL_Z_CALIBRATE` / `TOOL_OFFSET_SET`，热端拆装或换喷嘴后手动做）。确实要某次打印前对刀，在 `PRINT_START_CALIBRATE` 行末尾加 `CALIBRATE=1`。
+- `CALIBRATE` 默认 **0**：**每次打印不修改校准值**（偏移、网床都不改，只做三点调平），直接用保存的偏移。热端拆装或换喷嘴后，手动 `G28` → `CALIBRATE_ALL_TOOLS`（小螃蟹教程，tap 测 Z、线圈测 XY）。确实要某次打印前对刀，在 `PRINT_START_CALIBRATE` 行末尾加 `CALIBRATE=1`。
 - `TAP` 默认 **1**：打印前用 tap 定 T0 的 Z（喷嘴接触床面，消除温漂），第一层间隙由 `printer.cfg` 底部的 `[stepper_z] position_endstop` 决定，见 [挤出与第一层](/guide/debug/08-extrusion)。不想 tap 时加 `TAP=0`。
 :::
 

@@ -39,7 +39,8 @@ config/
         ├── multihotend.cfg      # 扩展板 MCU、引脚别名、停靠坞风扇、T0 挤出机、T1..T7 热端
         ├── multitool_plugin.cfg # 切换插件主配置、M104/M109 覆写、偏移与统计
         ├── changer_cxchanger.cfg# 换头方案 CxChanger（停靠坞参数、动作、插件钩子）
-        └── tool_calibrate_eddy.cfg # 多热端偏移校准（涡流对刀）
+        ├── tool_calibrate_eddy.cfg # 多热端偏移校准（涡流对刀）
+        └── tool_calibrate_switch.cfg # 多热端偏移校准（微动开关对刀，TGL36 PA0，宏带 SWITCH_ 前缀；在 profile_multitool.cfg 里默认注释，装好 tools_calibrate.py 后取消注释）
 ```
 
 ## 部署
@@ -83,6 +84,7 @@ ls ~/printer_data/config/modules/core/    # 应看到 mainboard.cfg 等文件
 | multitool/multihotend.cfg | toolhead | 多头必需 |
 | multitool/multitool_plugin.cfg | multihotend、一个换头方案模块 | 多头必需 |
 | multitool/changer_cxchanger.cfg | multitool_plugin | 更换换头方案时，只换这一个文件（新方案需要提供 `multitool_release_tool` / `multitool_pickup_tool` 两个钩子宏） |
+| multitool/tool_calibrate_switch.cfg | multitool_plugin、klipper-toolchanger 的 tools_calibrate.py | 在 `profile_multitool.cfg` 里默认注释。没装 `tools_calibrate.py` 时不要启用，否则 Klipper 启动报错 |
 | multitool/tool_calibrate_eddy.cfg | multitool_plugin、eddy 探针 | 校准命令不可用，其它功能不受影响 |
 
 宏的自动判断方式：
